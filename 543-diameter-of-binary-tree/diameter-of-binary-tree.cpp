@@ -17,17 +17,17 @@ public:
         }
         int leftheight=height(root->left);
         int rightheight=height(root->right);
-         return max(leftheight,rightheight)+1;
+return max(leftheight,rightheight)+1;
     }
     int diameterOfBinaryTree(TreeNode* root) {
         if(root==NULL){
             return 0;
         }
-        int leftdiameter=diameterOfBinaryTree(root->left);
-        int rightdiameter=diameterOfBinaryTree(root->right);
+        int leftsubtree=diameterOfBinaryTree(root->left);
+        int rightsubtree=diameterOfBinaryTree(root->right);
         int leftheight=height(root->left);
         int rightheight=height(root->right);
-        int currheight=leftheight+rightheight;
-        return max(currheight,max(leftdiameter,rightdiameter));
+        int currheight=height(root->left)+height(root->right);
+        return max(currheight,max(leftsubtree,rightsubtree));
     }
 };
