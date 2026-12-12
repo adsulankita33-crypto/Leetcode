@@ -13,7 +13,7 @@ class Solution {
 public:
     void solve(TreeNode*root,string path,vector<string>&arr){
         if(root==NULL){
-            return;
+            return ;
         }
         if(path.empty()){
             path=to_string(root->val);
@@ -23,7 +23,7 @@ public:
         }
         if(root->left==NULL && root->right==NULL){
             arr.push_back(path);
-            return ;
+            return;
         }
         solve(root->left,path,arr);
         solve(root->right,path,arr);
