@@ -19,7 +19,7 @@ public:
             path=to_string(root->val);
         }
         else{
-           path+="->"+to_string(root->val);
+            path+="->"+to_string(root->val);
         }
         if(root->left==NULL && root->right==NULL){
             arr.push_back(path);
