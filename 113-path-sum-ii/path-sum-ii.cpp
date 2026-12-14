@@ -13,7 +13,7 @@ class Solution {
 public:
     void solve(TreeNode*root,int targetSum,vector<int>&ans,vector<vector<int>>&path){
         if(root==NULL){
-            return ;
+            return;
         }
         ans.push_back(root->val);
         if(root->left==NULL && root->right==NULL){
@@ -21,7 +21,7 @@ public:
             for(int x:ans){
                 sum+=x;
             }
-            if(sum==targetSum){
+            if(targetSum==sum){
                 path.push_back(ans);
             }
         }
