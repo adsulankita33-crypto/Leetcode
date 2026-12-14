@@ -14,7 +14,7 @@ public:
     vector<int>st;
     void solve(TreeNode*root,int level){
         if(root==NULL){
-            return ;
+            return;
         }
         if(level==st.size()){
             st.push_back(root->val);
