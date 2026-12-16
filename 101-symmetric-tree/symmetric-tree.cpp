@@ -27,6 +27,6 @@ public:
         if(root==NULL){
             return true;
         }
-       return isMirror(root->left,root->right);
+        return isMirror(root->left,root->right);
     }
 };
