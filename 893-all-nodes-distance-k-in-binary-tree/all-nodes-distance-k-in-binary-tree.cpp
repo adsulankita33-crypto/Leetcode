@@ -11,7 +11,7 @@ class Solution {
 public:
     void printSubtree(TreeNode*root,int k,vector<int>&arr){
         if(root==NULL){
-            return;
+            return ;
         }
         if(k==0){
             arr.push_back(root->val);
@@ -51,8 +51,8 @@ public:
         return -1;
     }
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
-       vector<int>arr;
-       NodesAtk(root,target,k,arr);
-       return arr; 
+        vector<int>arr;
+        NodesAtk(root,target,k,arr);
+        return arr;
     }
 };
