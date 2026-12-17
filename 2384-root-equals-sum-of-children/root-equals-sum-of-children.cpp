@@ -12,15 +12,12 @@
 class Solution {
 public:
     bool checkTree(TreeNode* root) {
-        if(root==NULL){
-            return true;
-        }
-        int rootValue=root->val;
-        int leftValue=root->left->val;
-        int rightValue=root->right->val;
-        if(rootValue==leftValue+rightValue){
-            return true;
-        }
-        return false;
+      int rootValue=root->val;
+      int leftIndex=root->left->val;
+      int rightIndex=root->right->val;
+      if(rootValue==leftIndex+rightIndex){
+        return true;
+      }  
+      return false;
     }
 };
