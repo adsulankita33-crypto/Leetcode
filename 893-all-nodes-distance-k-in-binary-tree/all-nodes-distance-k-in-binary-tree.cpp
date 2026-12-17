@@ -10,17 +10,17 @@
 class Solution {
 public:
     void printSubtree(TreeNode*root,int k,vector<int>&arr){
-        if(root==NULL || k<0){
+        if(root==NULL){
             return;
         }
         if(k==0){
             arr.push_back(root->val);
-            return ;
+            return;
         }
         printSubtree(root->left,k-1,arr);
         printSubtree(root->right,k-1,arr);
     }
-    int NodesAtk(TreeNode*root,int k,TreeNode*target,vector<int>&arr){
+    int NodesAtk(TreeNode*root,TreeNode*target,int k,vector<int>&arr){
         if(root==NULL){
             return -1;
         }
@@ -28,31 +28,31 @@ public:
             printSubtree(root,k,arr);
             return 0;
         }
-        int dl=NodesAtk(root->left,k,target,arr);
-            if(dl!=-1){
-                if(dl+1==k){
-                    arr.push_back(root->val);
-                }
-                else{
-                    printSubtree(root->right,k-dl-2,arr);
-                }
-                return 1+dl;
+        int dl=NodesAtk(root->left,target,k,arr);
+        if(dl!=-1){
+            if(dl+1==k){
+                arr.push_back(root->val);
             }
-        int dr=NodesAtk(root->right,k,target,arr);
-            if(dr!=-1){
-                if(dr+1==k){
-                    arr.push_back(root->val);
-                }
-                else{
-                    printSubtree(root->left,k-dr-2,arr);
-                }
-                 return 1+dr;
+            else{
+                printSubtree(root->right,k-dl-2,arr);
             }
+            return dl+1;
+        }
+        int dr=NodesAtk(root->right,target,k,arr);
+        if(dr!=-1){
+            if(dr+1==k){
+                arr.push_back(root->val);
+            }
+            else{
+                printSubtree(root->left,k-dr-2,arr);
+            }
+            return dr+1;
+        }
         return -1;
     }
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
-        vector<int>arr;
-        NodesAtk(root,k,target,arr);
-        return arr;
+       vector<int>arr;
+       NodesAtk(root,target,k,arr);
+       return arr; 
     }
 };
