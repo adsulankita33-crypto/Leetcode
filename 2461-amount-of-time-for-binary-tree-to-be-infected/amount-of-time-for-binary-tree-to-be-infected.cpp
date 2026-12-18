@@ -20,44 +20,44 @@ public:
         q.push(root);
         TreeNode*target=NULL;
         while(!q.empty()){
+         TreeNode*curr=q.front();
+         q.pop();
+         if(curr->val==start){
+            target=curr;
+         }
+         if(curr->left){
+            parent[curr->left]=curr;
+            q.push(curr->left);
+         }
+         if(curr->right){
+            parent[curr->right]=curr;
+            q.push(curr->right);
+         }
+       }
+       unordered_set<TreeNode*>visited;
+       q.push(target);
+       int time=-1;
+       visited.insert(target);
+       while(!q.empty()){
+        int size=q.size();
+        time++;
+        for(int i=0;i<size;i++){
             TreeNode*curr=q.front();
-            q.pop();
-            if(curr->val==start){
-                target=curr;
-            }
-            if(curr->left){
-                parent[curr->left]=curr;
-                q.push(curr->left);
-            }
-            if(curr->right){
-                parent[curr->right]=curr;
-                q.push(curr->right);
-            }
+        q.pop();
+        if(curr->left && !visited.count(curr->left)){
+            visited.insert(curr->left);
+            q.push(curr->left);
         }
-        unordered_set<TreeNode*>visited;
-        q.push(target);
-        int time=-1;
-        visited.insert(target);
-        while(!q.empty()){
-            int size=q.size();
-            time++;
-            for(int i=0;i<size;i++){
-            TreeNode*curr=q.front();
-            q.pop();
-            if(curr->left && !visited.count(curr->left)){
-                visited.insert(curr->left);
-                q.push(curr->left);
-            }
-            if(curr->right && !visited.count(curr->right)){
-                visited.insert(curr->right);
-                q.push(curr->right);
-            }
-            if(parent.count(curr)&& !visited.count(parent[curr])){
-                visited.insert(parent[curr]);
-                q.push(parent[curr]);
-            }
-          }
+        if(curr->right && !visited.count(curr->right)){
+            visited.insert(curr->right);
+            q.push(curr->right);
         }
-        return time;
+        if(parent.count(curr) && !visited.count(parent[curr])){
+            visited.insert(parent[curr]);
+            q.push(parent[curr]);
+        }
+        }
+       }
+       return time;
     }
 };
