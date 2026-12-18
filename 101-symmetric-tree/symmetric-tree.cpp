@@ -12,7 +12,7 @@
 class Solution {
 public:
     bool isMirror(TreeNode*p,TreeNode*q){
-        if(p==NULL && q==NULL){
+        if(p==NULL&& q==NULL){
             return true;
         }
         if(p==NULL || q==NULL){
@@ -21,7 +21,8 @@ public:
         if(p->val!=q->val){
             return false;
         }
-        return isMirror(p->left,q->right)&& isMirror(p->right,q->left);
+        return isMirror(p->left,q->right)&&
+               isMirror(p->right,q->left);
     }
     bool isSymmetric(TreeNode* root) {
         if(root==NULL){
