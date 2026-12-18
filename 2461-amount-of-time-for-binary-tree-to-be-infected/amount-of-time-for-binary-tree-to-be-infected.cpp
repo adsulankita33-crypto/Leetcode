@@ -20,28 +20,28 @@ public:
         q.push(root);
         TreeNode*target=NULL;
         while(!q.empty()){
-        TreeNode*curr=q.front();
-        q.pop();
-        if(curr->val==start){
-            target=curr;
+            TreeNode*curr=q.front();
+            q.pop();
+            if(curr->val==start){
+                target=curr;
+            }
+            if(curr->left){
+                parent[curr->left]=curr;
+                q.push(curr->left);
+            }
+            if(curr->right){
+                parent[curr->right]=curr;
+                q.push(curr->right);
+            }
         }
-       if(curr->left){
-        parent[curr->left]=curr;
-        q.push(curr->left);
-         }
-         if(curr->right){
-            parent[curr->right]=curr;
-            q.push(curr->right);
-         }
-       }
-       unordered_set<TreeNode*>visited;
-       q.push(target);
-       visited.insert(target);
-       int time=-1;
-       while(!q.empty()){
-        int size=q.size();
-        time++;
-        for(int i=0;i<size;i++){
+        unordered_set<TreeNode*>visited;
+        q.push(target);
+        int time=-1;
+        visited.insert(target);
+        while(!q.empty()){
+            int size=q.size();
+            time++;
+            for(int i=0;i<size;i++){
             TreeNode*curr=q.front();
             q.pop();
             if(curr->left && !visited.count(curr->left)){
@@ -56,8 +56,8 @@ public:
                 visited.insert(parent[curr]);
                 q.push(parent[curr]);
             }
+          }
         }
-       }
-       return time;
+        return time;
     }
 };
