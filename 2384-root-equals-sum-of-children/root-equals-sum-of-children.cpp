@@ -12,7 +12,10 @@
 class Solution {
 public:
     bool checkTree(TreeNode* root) {
-        if(root->val==root->left->val+root->right->val){
+        int rootValue=root->val;
+        int leftValue=root->left->val;
+        int rightValue=root->right->val;
+        if(rootValue==leftValue+rightValue){
             return true;
         }
         return false;
