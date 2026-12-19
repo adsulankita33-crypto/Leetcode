@@ -29,21 +29,21 @@ public:
             return 0;
         }
         int dl=NodesAtk(root->left,target,k,arr);
-            if(dl!=-1){
-                if(dl+1==k){
-                    arr.push_back(root->val);
-                }
-                else{
+        if(dl!=-1){
+            if(dl+1==k){
+                arr.push_back(root->val);
+            }
+            else{
                 printSubtree(root->right,k-dl-2,arr);
             }
             return dl+1;
         }
         int dr=NodesAtk(root->right,target,k,arr);
-            if(dr!=-1){
-                if(dr+1==k){
-                    arr.push_back(root->val);
-                }
-                else{
+        if(dr!=-1){
+            if(dr+1==k){
+                arr.push_back(root->val);
+            }
+            else{
                 printSubtree(root->left,k-dr-2,arr);
             }
             return dr+1;
