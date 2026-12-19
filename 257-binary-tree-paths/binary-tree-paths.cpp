@@ -23,7 +23,6 @@ public:
         }
         if(root->left==NULL && root->right==NULL){
             arr.push_back(path);
-            return;
         }
         solve(root->left,path,arr);
         solve(root->right,path,arr);
