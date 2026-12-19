@@ -12,15 +12,15 @@
 class Solution {
 public:
     int countNodes(TreeNode* root) {
-      if(root==NULL){
-        return 0;
-      }  
-      int leftht=getheightleft(root);
-      int rightht=getheightright(root);
-      if(leftht==rightht){
-        return (1<<leftht)-1;
-      }
-      return 1+countNodes(root->left)+countNodes(root->right);
+        if(root==NULL){
+            return 0;
+        }
+        int leftheight=getheightleft(root);
+        int rightheight=getheightright(root);
+        if(leftheight==rightheight){
+            return (1<<leftheight)-1;
+        }
+        return 1+countNodes(root->left)+countNodes(root->right);
     }
     int getheightleft(TreeNode*node){
         int height=0;
