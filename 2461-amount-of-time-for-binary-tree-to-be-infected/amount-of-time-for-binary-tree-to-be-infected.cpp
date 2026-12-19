@@ -13,7 +13,7 @@ class Solution {
 public:
     int amountOfTime(TreeNode* root, int start) {
         if(root==NULL){
-        return -1;
+            return 0;
         }
         unordered_map<TreeNode*,TreeNode*>parent;
         queue<TreeNode*>q;
@@ -52,7 +52,7 @@ public:
                     visited.insert(curr->right);
                     q.push(curr->right);
                 }
-                if(parent.count(curr)&& !visited.count(parent[curr])){
+                if(parent.count(curr) && !visited.count(parent[curr])){
                     visited.insert(parent[curr]);
                     q.push(parent[curr]);
                 }
