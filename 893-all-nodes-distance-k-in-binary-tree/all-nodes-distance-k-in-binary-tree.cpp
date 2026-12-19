@@ -15,7 +15,6 @@ public:
         }
         if(k==0){
             arr.push_back(root->val);
-            return;
         }
         printSubtree(root->left,k-1,arr);
         printSubtree(root->right,k-1,arr);
