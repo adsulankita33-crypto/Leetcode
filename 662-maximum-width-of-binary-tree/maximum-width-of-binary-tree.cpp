@@ -15,10 +15,10 @@ public:
        if(root==NULL){
         return 0;
        } 
-       queue<pair<TreeNode*,unsigned long long>>q;
-       q.push({root,0});
-       unsigned long long maximumWidth=0;
-       while(!q.empty()){
+    queue<pair<TreeNode*,unsigned long long>>q;
+    q.push({root,0});
+    unsigned long long maximumWidth=0;
+    while(!q.empty()){
         int currsize=q.size();
         unsigned long long startIndex=q.front().second;
         unsigned long long endIndex=q.back().second;
@@ -33,7 +33,7 @@ public:
                 q.push({currNode.first->right,currNode.second*2+2});
             }
         }
-       }
-       return maximumWidth;
+      }
+      return maximumWidth;
     }
 };
