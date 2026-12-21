@@ -45,16 +45,16 @@ public:
                 TreeNode*curr=q.front();
                 q.pop();
                 if(curr->left && !visited.count(curr->left)){
-                    visited.insert(curr->left);
                     q.push(curr->left);
+                    visited.insert(curr->left);
                 }
                 if(curr->right && !visited.count(curr->right)){
-                    visited.insert(curr->right);
                     q.push(curr->right);
+                    visited.insert(curr->right);
                 }
                 if(parent.count(curr) && !visited.count(parent[curr])){
-                    visited.insert(parent[curr]);
                     q.push(parent[curr]);
+                    visited.insert(parent[curr]);
                 }
             }
         }
