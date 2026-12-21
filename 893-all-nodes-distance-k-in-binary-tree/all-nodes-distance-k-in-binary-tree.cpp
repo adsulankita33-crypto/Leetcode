@@ -11,13 +11,13 @@ class Solution {
 public:
     void printSubtree(TreeNode*root,int k,vector<int>&arr){
         if(root==NULL){
-            return;
+            return ;
         }
         if(k==0){
             arr.push_back(root->val);
         }
-        printSubtree(root->left,k-1,arr);
         printSubtree(root->right,k-1,arr);
+        printSubtree(root->left,k-1,arr);
     }
     int NodesAtk(TreeNode*root,TreeNode*target,int k,vector<int>&arr){
         if(root==NULL){
@@ -33,7 +33,7 @@ public:
                 arr.push_back(root->val);
             }
             else{
-                printSubtree(root->right,k-dl-2,arr);
+            printSubtree(root->right,k-dl-2,arr);
             }
             return dl+1;
         }
@@ -43,7 +43,7 @@ public:
                 arr.push_back(root->val);
             }
             else{
-                printSubtree(root->left,k-dr-2,arr);
+               printSubtree(root->left,k-dr-2,arr);
             }
             return dr+1;
         }
@@ -51,7 +51,7 @@ public:
     }
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
         vector<int>arr;
-        NodesAtk(root,target,k,arr);
-        return arr;
+       NodesAtk(root,target,k,arr);
+       return arr;
     }
 };
