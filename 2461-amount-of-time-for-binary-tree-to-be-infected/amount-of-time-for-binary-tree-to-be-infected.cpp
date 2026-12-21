@@ -41,22 +41,22 @@ public:
         while(!q.empty()){
             int currsize=q.size();
             time++;
-            for(int i=0;i<currsize;i++){
-                TreeNode*curr=q.front();
-                q.pop();
-                if(curr->left && !visited.count(curr->left)){
-                    q.push(curr->left);
-                    visited.insert(curr->left);
-                }
-                if(curr->right && !visited.count(curr->right)){
-                    q.push(curr->right);
-                    visited.insert(curr->right);
-                }
-                if(parent.count(curr) && !visited.count(parent[curr])){
-                    q.push(parent[curr]);
-                    visited.insert(parent[curr]);
-                }
+          for(int i=0;i<currsize;i++){
+            TreeNode*curr=q.front();
+            q.pop();
+            if(curr->left && !visited.count(curr->left)){
+                q.push(curr->left);
+                visited.insert(curr->left);
             }
+            if(curr->right && !visited.count(curr->right)){
+                q.push(curr->right);
+                visited.insert(curr->right);
+            }
+            if(parent.count(curr) && !visited.count(parent[curr])){
+                q.push(parent[curr]);
+                visited.insert(parent[curr]);
+            }
+          }
         }
         return time;
     }
