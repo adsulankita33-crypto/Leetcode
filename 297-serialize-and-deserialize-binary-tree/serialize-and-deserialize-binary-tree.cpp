@@ -19,7 +19,7 @@ public:
         solve(root->right,s);
     }
     string serialize(TreeNode* root) {
-        string s="";
+        string s;
         solve(root,s);
         return s;
     }
@@ -36,8 +36,8 @@ public:
     }
     TreeNode* deserialize(string data) {
         vector<string>arr;
-        string temp;
         stringstream ss(data);
+        string temp;
         while(getline(ss,temp,',')){
             arr.push_back(temp);
         }
