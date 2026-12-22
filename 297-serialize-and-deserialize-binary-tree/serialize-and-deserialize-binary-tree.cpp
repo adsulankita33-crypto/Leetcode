@@ -12,7 +12,7 @@ public:
     void solve(TreeNode*root,string &s){
         if(root==NULL){
             s+="N,";
-            return ;
+            return;
         }
         s+=to_string(root->val)+",";
         solve(root->left,s);
@@ -35,8 +35,8 @@ public:
         return root;
     }
     TreeNode* deserialize(string data) {
-        vector<string>arr;
         stringstream ss(data);
+        vector<string>arr;
         string temp;
         while(getline(ss,temp,',')){
             arr.push_back(temp);
