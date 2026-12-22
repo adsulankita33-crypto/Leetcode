@@ -12,16 +12,16 @@ public:
     void solve(TreeNode*root,string &s){
         if(root==NULL){
             s+="N,";
-            return;
+            return ;
         }
         s+=to_string(root->val)+",";
         solve(root->left,s);
         solve(root->right,s);
     }
     string serialize(TreeNode* root) {
-        string s;
-        solve(root,s);
-        return s;
+      string s;
+      solve(root,s);
+      return s;  
     }
     TreeNode*build(vector<string>&arr,int &index){
         if(arr[index]=="N"){
@@ -35,8 +35,8 @@ public:
         return root;
     }
     TreeNode* deserialize(string data) {
-        stringstream ss(data);
         vector<string>arr;
+        stringstream ss(data);
         string temp;
         while(getline(ss,temp,',')){
             arr.push_back(temp);
