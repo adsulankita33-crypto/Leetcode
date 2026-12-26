@@ -15,27 +15,27 @@ public:
         if(root==NULL){
             return 0;
         }
-        int leftheight=getheightleft(root);
-        int rightheight=getheightright(root);
+        int leftheight=getleftheight(root);
+        int rightheight=getrightheight(root);
         if(leftheight==rightheight){
             return (1<<leftheight)-1;
         }
         return 1+countNodes(root->right)+countNodes(root->left);
     }
-    int getheightleft(TreeNode*node){
-        int height;
+    int getleftheight(TreeNode*node){
+        int height=0;
         while(node){
             height++;
             node=node->left;
-            }
-            return height;
+        }
+        return height;
     }
-    int getheightright(TreeNode*node){
+    int getrightheight(TreeNode*node){
         int height;
         while(node){
             height++;
             node=node->right;
-            }
-            return height;
+        }
+        return height;
     }
 };
