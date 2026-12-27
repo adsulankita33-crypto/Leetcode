@@ -11,16 +11,16 @@
  */
 class Solution {
 public:
-    TreeNode*build(vector<int>&preorder,int &i,long long bound){
-        if(i==preorder.size() || preorder[i]>bound){
-            return NULL;
+        TreeNode*build(vector<int>&preorder,int &i,long long bound){
+            if(i==preorder.size()||preorder[i]>bound){
+                return NULL;
+            }
+            TreeNode*root=new TreeNode(preorder[i]);
+            i++;
+            root->left=build(preorder,i,root->val);
+            root->right=build(preorder,i,bound);
+            return root;
         }
-        TreeNode*root=new TreeNode(preorder[i]);
-        i++;
-        root->left=build(preorder,i,root->val);
-        root->right=build(preorder,i,bound);
-        return root;
-    }
     TreeNode* bstFromPreorder(vector<int>& preorder) {
         int i=0;
         return build(preorder,i,LLONG_MAX);
