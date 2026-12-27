@@ -20,10 +20,10 @@ public:
         if(leftheight==rightheight){
             return (1<<leftheight)-1;
         }
-        return 1+countNodes(root->right)+countNodes(root->left);
+        return 1+countNodes(root->left)+countNodes(root->right);
     }
     int getleftheight(TreeNode*node){
-        int height=0;
+        int height;
         while(node){
             height++;
             node=node->left;
