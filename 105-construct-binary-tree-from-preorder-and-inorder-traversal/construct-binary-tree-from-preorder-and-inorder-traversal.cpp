@@ -13,22 +13,22 @@ class Solution {
 public:
     unordered_map<int,int>mp;
     int preIndex=0;
-    TreeNode*solve(vector<int>&preorder,int start,int end){
+    TreeNode*build(vector<int>&preorder,int start,int end){
         if(start>end){
             return NULL;
         }
         int rootValue=preorder[preIndex];
+        TreeNode*root=new TreeNode(preorder[preIndex]);
         preIndex++;
-        TreeNode*root=new TreeNode(rootValue);
         int index=mp[rootValue];
-        root->left=solve(preorder,start,index-1);
-        root->right=solve(preorder,index+1,end);
+        root->left=build(preorder,start,index-1);
+        root->right=build(preorder,index+1,end);
         return root;
     }
     TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
         for(int i=0;i<inorder.size();i++){
             mp[inorder[i]]=i;
         }
-        return solve(preorder,0,inorder.size()-1);
+        return build(preorder,0,inorder.size()-1);
     }
 };
