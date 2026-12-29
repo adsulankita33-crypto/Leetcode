@@ -20,11 +20,11 @@ public:
             }
             for(int neightbour:adj[node]){
                 if(!visited[neightbour]){
-                    visited[neightbour]=1;
-                    q.push(neightbour);
-                }
+                visited[neightbour]=1;
+                q.push(neightbour);
             }
         }
-        return false;
+      }
+      return false;
     }
 };
