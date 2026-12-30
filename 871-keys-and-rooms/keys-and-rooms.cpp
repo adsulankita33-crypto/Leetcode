@@ -16,7 +16,7 @@ public:
                     count++;
                     q.push(key);
                 }
-            }        
+            }
         }
         return count==n;
     }
