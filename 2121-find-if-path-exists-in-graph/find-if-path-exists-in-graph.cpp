@@ -18,13 +18,13 @@ public:
             if(node==destination){
                 return true;
             }
-            for(int neightbour:adj[node]){
-                if(!visited[neightbour]){
-                visited[neightbour]=1;
-                q.push(neightbour);
+            for(int neighbour:adj[node]){
+                if(!visited[neighbour]){
+                    visited[neighbour]=1;
+                    q.push(neighbour);
+                }
             }
         }
-      }
-      return false;
+        return false;
     }
 };
