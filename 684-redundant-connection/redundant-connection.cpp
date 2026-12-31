@@ -1,13 +1,13 @@
 class Solution {
 public:
-    bool dfs(int node,int target,vector<int>&visited,vector<vector<int>>&adj){
-        if(node==target){
+    bool dfs(int node,int parent,vector<int>&visited,vector<vector<int>>&adj){
+        visited[node]=1;
+        if(node==parent){
             return true;
         }
-        visited[node]=1;
         for(int neightbour:adj[node]){
             if(!visited[neightbour]){
-                if(dfs(neightbour,target,visited,adj)){
+                if(dfs(neightbour,parent,visited,adj)){
                     return true;
                 }
             }
@@ -20,13 +20,13 @@ public:
         for(auto edge:edges){
             int u=edge[0];
             int v=edge[1];
-            vector<int>visited(n+1,0);
-            if(dfs(u,v,visited,adj)){
-                return edge;
-            }
-            adj[u].push_back(v);
-            adj[v].push_back(u);
+          vector<int>visited(n+1,0);
+          if(dfs(u,v,visited,adj)){
+            return edge;
+          } 
+          adj[u].push_back(v);
+          adj[v].push_back(u);
         }
-        return {};
+        return{};
     }
 };
