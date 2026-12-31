@@ -10,8 +10,8 @@ public:
                 }
             }
             else if(recurpath[neightbour]){
-                    return true;
-                }
+                return true;
+            }
         }
         recurpath[node]=0;
         return false;
@@ -29,10 +29,9 @@ public:
             if(!visited[i]){
                 if(dfs(i,visited,recurpath,adj)){
                     return false;
-             }
+                }
+            }
         }
-        
-        }
-      return true;
+        return true;
     }
 };
