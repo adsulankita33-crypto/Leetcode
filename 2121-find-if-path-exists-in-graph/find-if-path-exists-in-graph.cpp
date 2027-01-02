@@ -18,10 +18,10 @@ public:
             if(node==destination){
                 return true;
             }
-            for(int neightbour:adj[node]){
-                if(!visited[neightbour]){
-                    visited[neightbour]=1;
-                    q.push(neightbour);
+            for(int neight:adj[node]){
+                if(!visited[neight]){
+                    visited[neight]=1;
+                    q.push(neight);
                 }
             }
         }
