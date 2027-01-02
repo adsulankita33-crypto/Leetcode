@@ -1,7 +1,7 @@
 class Solution {
 public:
     bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
-        vector<list<int>>adj(n);
+        vector<vector<int>>adj(n);
         for(auto edge:edges){
             int u=edge[0];
             int v=edge[1];
@@ -19,10 +19,10 @@ public:
                 return true;
             }
             for(int neight:adj[node]){
-                if(!visited[neight]){
-                    visited[neight]=1;
-                    q.push(neight);
-                }
+            if(!visited[neight]){
+                visited[neight]=1;
+                q.push(neight);
+             }
             }
         }
         return false;
